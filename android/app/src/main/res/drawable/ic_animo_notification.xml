@@ -1,0 +1,15 @@
+<!--
+  Notification icon. Android requires the small icon to be a white-on-
+  transparent silhouette — it gets tinted by the system based on theme.
+  Simple flame/teardrop shape so it reads as "Animo" in the status bar.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="#FFFFFFFF">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,2.5C12,2.5 7.5,7.5 7.5,13C7.5,16.6 9.5,19.5 12,19.5C14.5,19.5 16.5,16.6 16.5,13C16.5,7.5 12,2.5 12,2.5ZM12,17C10.5,17 9.3,15.4 9.3,13.4C9.3,12 10,10.2 12,7.8C14,10.2 14.7,12 14.7,13.4C14.7,15.4 13.5,17 12,17Z" />
+</vector>

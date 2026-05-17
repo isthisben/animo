@@ -1,0 +1,37 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+gen/
+bin/
+out/
+.navigation/
+*.log
+*.hprof
+__pycache__/
+*.pyc
+.env
+venv/
+
+# Nested IDE configs (root-level /.idea is already excluded above)
+**/.idea/
+
+# Nested build outputs
+**/build/
+
+# Python / backend (backend/) — __pycache__, *.pyc, .env, venv/ covered above
+.venv/
+*.egg-info/
+.pytest_cache/
+backend/.env

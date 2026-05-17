@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- BLE permissions -->
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
+    <!-- For Android 11 and below -->
+    <uses-permission android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"
+        android:maxSdkVersion="30" />
+
+    <!-- NFC: tap a wooden log to record a self-care action. Optional so the
+         app installs on devices without NFC (the Connect-without-sensor flow
+         still works for them). -->
+    <uses-permission android:name="android.permission.NFC" />
+    <uses-feature
+        android:name="android.hardware.nfc"
+        android:required="false" />
+
+    <!-- Vibrator for haptics on bind / scan / breathing-phase transitions -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Foreground service: keeps the BLE pipeline alive across screen-off /
+         backgrounded shifts. POST_NOTIFICATIONS is the runtime perm needed
+         to actually show the persistent notification (granted by user). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Backend upload: the app POSTs computed HRV/stress windows to the
+         Animo FastAPI backend so it can build the aggregate shift fire. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <uses-feature
+        android:name="android.hardware.bluetooth_le"
+        android:required="true" />
+
+    <!-- usesCleartextTraffic: the prototype backend is plain HTTP on the LAN.
+         Production must move to HTTPS and drop this flag. -->
+    <application
+        android:name=".AnimoApp"
+        android:allowBackup="true"
+        android:label="Animo"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Animo"
+        android:usesCleartextTraffic="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.Animo">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- NFC tag scans route to MainActivity. We use foreground dispatch
+                 (set up in MainActivity) for in-app scans; these intent filters
+                 let an NFC tap *launch* the app cold from the home screen too. -->
+            <intent-filter>
+                <action android:name="android.nfc.action.TAG_DISCOVERED" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.nfc.action.NDEF_DISCOVERED" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <!-- BLE session foreground service. Type "connectedDevice" is the
+             correct flavour for a persistent BLE connection on Android 14+. -->
+        <service
+            android:name=".ble.BleSessionService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+    </application>
+</manifest>

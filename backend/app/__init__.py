@@ -1,0 +1,1 @@
+"""Animo backend application package."""
