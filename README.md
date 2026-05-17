@@ -41,8 +41,8 @@ anonymous.
 - Foreground service that keeps capture alive through a screen-off shift
 - FastAPI backend: metrics upload, privacy-thresholded shift aggregation, an
   ESP32 fireplace endpoint — 35 tests, runs with zero external services
-- ESP32 LED fireplace — hardware prototype built; backend polling contract
-  specified in [docs/ESP32_FIRMWARE_CONTRACT.md](docs/ESP32_FIRMWARE_CONTRACT.md)
+- ESP32 LED fireplace — hardware prototype built; the backend exposes a
+  polling endpoint for it
 
 ## Repository layout
 
@@ -50,7 +50,6 @@ anonymous.
 animo/
 ├── android/      Android app — Kotlin + Jetpack Compose, Polar BLE SDK
 ├── backend/      FastAPI service — shift aggregation + fireplace API (Python)
-├── docs/         Architecture, design system, HRV science
 └── inspiration/  HTML/JSX prototype the UI is built from
 ```
 
@@ -83,13 +82,6 @@ sensor" path and a demo mode.
 - **App** — Kotlin, Jetpack Compose, Material 3, Polar BLE SDK 6.16, RxJava → Flow
 - **Backend** — Python 3.11+, FastAPI, Pydantic; Supabase Postgres (optional)
 - **Hardware** — Polar Verity Sense, ESP32 + PN532 NFC + MAX7219 LED matrix
-
-## Documentation
-
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — system design and data model
-- [docs/DESIGN.md](docs/DESIGN.md) — design tokens, screen map, UI decisions
-- [docs/HRV.md](docs/HRV.md) — HRV science and the stress-scoring formula
-- [docs/REPORT_ALIGNMENT_IMPLEMENTATION_PLAN.md](docs/REPORT_ALIGNMENT_IMPLEMENTATION_PLAN.md) — backend architecture plan
 
 ## Status
 

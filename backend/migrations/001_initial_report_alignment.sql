@@ -6,8 +6,6 @@
 --
 -- The whole file is idempotent — safe to re-run (CREATE ... IF NOT EXISTS,
 -- DROP POLICY IF EXISTS before each CREATE POLICY).
---
--- Schema follows docs/REPORT_ALIGNMENT_IMPLEMENTATION_PLAN.md Phase 2.
 -- =============================================================================
 
 -- --- Tables ------------------------------------------------------------------

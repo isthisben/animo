@@ -63,7 +63,7 @@ pip install -e ".[dev]"
 pytest
 ```
 
-28 tests cover the endpoints and aggregation (median, EMA smoothing, staleness
+35 tests cover the endpoints and aggregation (median, EMA smoothing, staleness
 and signal-quality filtering, the `MIN_GROUP_SIZE` privacy threshold). Each runs
 against a fresh in-memory store — no server or network needed.
 
@@ -130,6 +130,3 @@ backend/
       fireplace.py        ESP32 polling endpoint
       personal.py         interventions / log scans / mood upload
 ```
-
-See `../docs/REPORT_ALIGNMENT_IMPLEMENTATION_PLAN.md` for the full design and
-`../docs/ESP32_FIRMWARE_CONTRACT.md` for the firmware-side contract.

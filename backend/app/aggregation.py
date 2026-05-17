@@ -5,7 +5,7 @@ into a single team number before anything is exposed to the ESP32, and it
 refuses to publish a team fire until MIN_GROUP_SIZE nurses are active — below
 that the fireplace gets a neutral default and privacy_state=insufficient_data.
 
-Algorithm (docs/REPORT_ALIGNMENT_IMPLEMENTATION_PLAN.md Phase 4):
+Algorithm:
   1. Load recent metrics for the shift (within VALID_READING_WINDOW_SECONDS).
   2. Keep only each nurse's latest reading; stale ones are already excluded.
   3. Drop readings below QUALITY_THRESHOLD signal quality.
